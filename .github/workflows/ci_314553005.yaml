@@ -34,6 +34,7 @@ jobs:
 
       # 2-3 & 4: JUnit test + generated report
       - name: Run tests (with JUnit reporter)
+        if: always()
         run: npx vitest run --reporter=default --reporter=junit --outputFile=./test-results/junit.xml
 
       # 4: upload test report to GitHub Actions

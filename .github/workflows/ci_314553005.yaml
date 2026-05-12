@@ -38,14 +38,12 @@ jobs:
         run: npx vitest run --reporter=default --reporter=junit --outputFile=./test-results/junit.xml
 
       # 4: upload test report to GitHub Actions
-      - name: Publish test report
-        uses: dorny/test-reporter@v1
-        if: always()   
+      - name: Publish test report to Summary
+        if: always()
+        uses: test-summary/action@v2
         with:
-          name: Vitest Report
-          path: ./test-results/junit.xml
-          reporter: jest-junit
-          fail-on-error: false
+          paths: ./test-results/junit.xml
+          show: "all"
 
       # 5: upload test results as artifact for later download
       - name: Upload test results artifact
